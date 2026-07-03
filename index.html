@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAW to INSANE | Fotoshootings im Oberwallis</title>
+<style>
+  :root{
+    --bg:#0d0d0f;
+    --bg-2:#141417;
+    --bg-3:#1b1b20;
+    --line:#2a2a31;
+    --text:#f2f0ec;
+    --muted:#a6a39c;
+    --accent:#c9a45c;      /* warmes Gold */
+    --accent-2:#e0c489;
+    --accent-ink:#0d0d0f;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-weight:600;letter-spacing:.5px;line-height:1.2}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:3px;font-size:12px;
+    color:var(--accent);font-weight:600;margin-bottom:14px
+  }
+  .btn{
+    display:inline-block;background:var(--accent);color:var(--accent-ink);
+    padding:15px 30px;border-radius:100px;font-weight:700;letter-spacing:.5px;
+    border:none;cursor:pointer;font-size:15px;transition:transform .15s,background .2s;
+  }
+  .btn:hover{background:var(--accent-2);transform:translateY(-2px)}
+  .btn-ghost{
+    background:transparent;color:var(--text);border:1.5px solid rgba(201,164,92,.7);
+  }
+  .btn-ghost:hover{background:var(--bg-3);border-color:var(--accent)}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(10px);background:rgba(13,13,15,.55);
+    border-bottom:1px solid transparent;transition:background .3s,border-color .3s;
+  }
+  header.scrolled{background:rgba(13,13,15,.92);border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:1px}
+  .brand img{height:34px;width:auto;filter:brightness(0) invert(1)}
+  .brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:400}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{padding:10px 20px;font-size:13px}
+  .nav-links .nav-cta{color:var(--accent-ink)}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:120px 24px 80px;overflow:hidden;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background-image:url('https://static.wixstatic.com/media/ed9cac_742ed079f59644409f7b424fb749c216~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_90/hero.jpg');
+    background-size:cover;background-position:center 22%;transform:scale(1.05)}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,.75) 55%,rgba(13,13,15,.96) 100%)}
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+  .hero h1{font-size:clamp(38px,7vw,72px);margin-bottom:22px}
+  .hero .lead{font-size:clamp(17px,2.4vw,21px);color:#e7e4de;margin-bottom:14px}
+  .hero .sub{color:var(--muted);font-size:16px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .scarcity{margin-top:26px;font-size:13px;color:var(--accent-2);letter-spacing:1px}
+  .scarcity::before{content:"● ";color:#7bd88f;font-size:10px;vertical-align:middle}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .section-head{max-width:680px;margin:0 auto 54px;text-align:center}
+  .section-head h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+  .section-head p{color:var(--muted)}
+
+  /* Angebot intro */
+  .angebot-intro{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px;margin-bottom:56px
+  }
+  @media(max-width:820px){.angebot-intro{grid-template-columns:1fr;padding:28px}}
+  .angebot-intro h3{font-size:20px;margin-bottom:14px}
+  .angebot-intro p{color:var(--muted);margin-bottom:14px;font-size:15px}
+  .incl{list-style:none}
+  .incl li{padding:8px 0 8px 28px;position:relative;color:#d8d5cf;font-size:15px;border-bottom:1px solid var(--line)}
+  .incl li:last-child{border-bottom:none}
+  .incl li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .price-box{background:var(--bg-3);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .price-box h4{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:12px}
+  .price-row{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:#d8d5cf;border-bottom:1px dashed var(--line)}
+  .price-row:last-child{border-bottom:none}
+  .price-row span:last-child{color:var(--text);font-weight:600}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;font-style:italic}
+
+  /* Offer grid */
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.offers{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.offers{grid-template-columns:1fr}}
+  .offer{
+    position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+    aspect-ratio:4/5;border:1px solid var(--line);background:var(--bg-2)
+  }
+  .offer img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:saturate(.92)}
+  .offer:hover img{transform:scale(1.06)}
+  .offer-overlay{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(13,13,15,0) 35%,rgba(13,13,15,.9) 100%);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+  .offer h3{font-size:22px;margin-bottom:4px}
+  .offer .from{color:var(--accent-2);font-size:14px;font-weight:600;letter-spacing:.5px}
+  .offer .book-hint{
+    margin-top:14px;font-size:13px;color:var(--text);opacity:0;transform:translateY(8px);
+    transition:.25s;display:inline-flex;align-items:center;gap:6px
+  }
+  .offer:hover .book-hint{opacity:1;transform:translateY(0)}
+  .book-hint::after{content:"→"}
+
+  /* Über mich */
+  #ueber{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+  @media(max-width:820px){.about{grid-template-columns:1fr;gap:30px}}
+  .about-photo{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+  .about-photo img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about .credit{font-size:12px;color:#6f6c66;margin-top:8px}
+
+  /* CTA section */
+  .cta-band{
+    text-align:center;background:
+      linear-gradient(rgba(13,13,15,.82),rgba(13,13,15,.92)),
+      url('https://static.wixstatic.com/media/ed9cac_0a89328a255b4a729f36446a2d7ba6c8~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85/band.jpg');
+    background-size:cover;background-position:center;background-attachment:fixed;
+    border-radius:0
+  }
+  .cta-band h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:16px}
+  .cta-band p{color:#d8d5cf;max-width:560px;margin:0 auto 30px}
+
+  /* Footer */
+  footer{background:#0a0a0c;border-top:1px solid var(--line);padding:56px 0 30px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:26px;margin-bottom:36px}
+  .foot-brand{max-width:280px}
+  .foot-brand p{color:var(--muted);font-size:14px;margin-top:12px}
+  .foot-links{display:flex;gap:40px;flex-wrap:wrap}
+  .foot-col h5{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--muted);font-size:14px;padding:4px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--text)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#6f6c66;font-size:13px}
+  .socials{display:flex;gap:14px}
+  .socials a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.2s}
+  .socials a:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- BOOKING OVERLAY ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:100;background:rgba(6,6,8,.78);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s
+  }
+  .modal-backdrop.open{display:flex;opacity:1}
+  .modal{
+    width:100%;max-width:640px;max-height:90vh;overflow-y:auto;background:var(--bg-2);
+    border:1px solid var(--line);border-radius:18px;transform:translateY(14px);transition:transform .25s
+  }
+  .modal-backdrop.open .modal{transform:translateY(0)}
+  .modal-head{
+    position:sticky;top:0;background:var(--bg-2);z-index:2;padding:22px 26px 16px;
+    border-bottom:1px solid var(--line)
+  }
+  .modal-head .row{display:flex;justify-content:space-between;align-items:center}
+  .modal-head h3{font-size:20px}
+  .modal-close{background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+  .modal-close:hover{color:var(--text)}
+  /* stepper */
+  .steps{display:flex;gap:8px;margin-top:16px}
+  .step-dot{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+  .step-dot.active{background:var(--accent)}
+  .modal-body{padding:26px}
+  .step{display:none;animation:fade .3s}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .step h4{font-size:17px;margin-bottom:4px}
+  .step .step-sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+
+  /* offer selection */
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.opt-grid{grid-template-columns:1fr}}
+  .opt{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;transition:.18s;background:var(--bg-3)
+  }
+  .opt:hover{border-color:var(--accent)}
+  .opt.sel{border-color:var(--accent);background:rgba(201,164,92,.12)}
+  .opt .t{font-weight:600;font-size:15px}
+  .opt .p{color:var(--accent-2);font-size:13px}
+
+  /* calendar */
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .cal-head button{background:var(--bg-3);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:16px}
+  .cal-head button:hover{border-color:var(--accent)}
+  .cal-head .mlabel{font-weight:600;letter-spacing:1px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{text-align:center;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding-bottom:4px}
+  .cal-day{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:14px;border:1px solid transparent;background:var(--bg-3);color:#d8d5cf;cursor:pointer;position:relative;transition:.15s}
+  .cal-day.empty{background:transparent;cursor:default}
+  .cal-day.off{color:#4d4a45;background:transparent;cursor:not-allowed;text-decoration:line-through}
+  .cal-day.free:hover{border-color:var(--accent)}
+  .cal-day.free::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .cal-day.sel{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .cal-day.sel::after{background:var(--accent-ink)}
+  .cal-legend{display:flex;gap:18px;margin-top:14px;font-size:12px;color:var(--muted)}
+  .cal-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+  .slots{margin-top:22px}
+  .slots h5{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px}
+  .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+  .slot{border:1px solid var(--line);background:var(--bg-3);color:#d8d5cf;padding:10px;border-radius:9px;text-align:center;cursor:pointer;font-size:14px;transition:.15s}
+  .slot:hover{border-color:var(--accent)}
+  .slot.sel{background:var(--accent);color:var(--accent-ink);font-weight:700;border-color:var(--accent)}
+  .slot-empty{color:var(--muted);font-size:14px;padding:8px 0}
+
+  /* form */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;background:var(--bg-3);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-size:15px;font-family:inherit
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .field.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field.two > div{display:flex;flex-direction:column}
+  .summary{background:var(--bg-3);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+  .summary .srow{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+  .summary .srow span:first-child{color:var(--muted)}
+
+  .modal-foot{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+  .modal-foot .btn{flex:0 0 auto}
+  .hidden{display:none!important}
+
+  /* success */
+  .success{text-align:center;padding:20px 0}
+  .success .check{width:70px;height:70px;border-radius:50%;background:rgba(123,216,143,.15);border:2px solid #7bd88f;color:#7bd88f;font-size:34px;display:grid;place-items:center;margin:0 auto 20px}
+  .success h4{font-size:22px;margin-bottom:10px}
+  .success p{color:var(--muted);max-width:420px;margin:0 auto 8px}
+
+  .demo-badge{position:fixed;bottom:16px;left:16px;z-index:80;background:var(--bg-3);border:1px solid var(--line);color:var(--muted);font-size:11px;padding:6px 12px;border-radius:100px;letter-spacing:.5px}
+
+  /* ---------- HERO EFFECTS / USP ---------- */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  .hero-inner > *{opacity:0;animation:fadeUp .8s forwards}
+  .hero-inner .eyebrow{animation-delay:.05s}
+  .hero-inner h1{animation-delay:.18s}
+  .hero-inner .lead{animation-delay:.32s}
+  .hero-inner .sub{animation-delay:.44s}
+  .hero-inner .hero-cta{animation-delay:.56s}
+  .hero-inner .scarcity{animation-delay:.68s}
+  .hero-inner .usps{animation-delay:.82s}
+  .scarcity::before{content:"● ";color:#7bd88f;font-size:10px;vertical-align:middle;display:inline-block;animation:pulseDot 1.8s infinite}
+  .usps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .usp{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.5px;color:#e7e4de;
+    padding:9px 18px;border-radius:100px;border:1px solid rgba(201,164,92,.35);
+    background:linear-gradient(90deg,rgba(201,164,92,.10),rgba(201,164,92,.02));
+    transition:transform .2s,border-color .2s,background .2s
+  }
+  .usp:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(201,164,92,.16)}
+  .usp svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:2}
+  .scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);animation:floatY 2s ease-in-out infinite;opacity:.7}
+  .scroll-cue svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- TESTIMONIALS ---------- */
+  #stimmen{background:var(--bg);}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+  .tcard{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s
+  }
+  .tcard:hover{transform:translateY(-4px);border-color:rgba(201,164,92,.5)}
+  .tstars{color:var(--accent);letter-spacing:3px;font-size:16px}
+  .tquote{color:#d8d5cf;font-size:15px;font-style:italic;flex:1}
+  .tperson{display:flex;align-items:center;gap:12px}
+  .tavatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8a6f39);display:grid;place-items:center;color:var(--accent-ink);font-weight:700}
+  .tperson .tn{font-weight:600;font-size:14px}
+  .tperson .tr{color:var(--muted);font-size:12px}
+  .placeholder-note{text-align:center;color:#6f6c66;font-size:12px;margin-top:22px;font-style:italic}
+
+  /* ---------- PORTFOLIO ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  .gitem{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+  .gitem img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .3s;filter:saturate(.9) brightness(.92)}
+  .gitem:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1)}
+  .gitem::after{content:attr(data-label);position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;
+    background:linear-gradient(transparent,rgba(13,13,15,.85));color:#fff;font-size:13px;letter-spacing:.5px;
+    opacity:0;transform:translateY(10px);transition:.3s}
+  .gitem:hover::after{opacity:1;transform:none}
+  .gitem.tall{grid-row:span 2}
+  @media(max-width:900px){.gitem.tall{grid-row:span 2}}
+
+  /* ---------- FAQ ---------- */
+  .faq-wrap{max-width:760px;margin:0 auto}
+  .faq{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg-2);overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);font-size:16px;font-weight:600;
+    padding:20px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit}
+  .faq-q .ic{color:var(--accent);font-size:22px;transition:transform .25s;flex:0 0 auto}
+  .faq.open .faq-q .ic{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:15px}
+  .faq-a div{padding:0 22px 20px}
+  .faq.open .faq-a{max-height:240px}
+
+  /* ---------- STICKY MOBILE CTA ---------- */
+  .mobile-cta{display:none}
+  @media(max-width:760px){
+    .mobile-cta{
+      display:block;position:fixed;left:0;right:0;bottom:0;z-index:85;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:linear-gradient(transparent,rgba(13,13,15,.96) 30%);
+    }
+    .mobile-cta .btn{width:100%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+    .demo-badge{display:none}
+    body{padding-bottom:76px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="https://static.wixstatic.com/media/ed9cac_d55f954a9ad9424fa815ad3b4161bdce~mv2.png/v1/fill/w_200,h_133,al_c,q_85/logo.png" alt="RAW to INSANE">
+      <span>RAW to INSANE<small>FOTOGRAFIE · OBERWALLIS</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#angebot">Angebot</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#stimmen">Stimmen</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn nav-cta" onclick="openBooking()">Termin buchen</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Mini Sessions &amp; Spezialshootings</div>
+    <h1>Herzlich Willkommen</h1>
+    <p class="lead">Mini Sessions &amp; Spezialshootings für Hunde, Paare, Familien, Iris &amp; Newborn – im Oberwallis.</p>
+    <p class="sub">Ich halte echte, natürliche und emotionale Momente in hochwertigen Bildern fest.</p>
+    <div class="hero-cta">
+      <button class="btn" onclick="openBooking()">Jetzt Platz sichern</button>
+      <a class="btn btn-ghost" href="#angebot">Angebot ansehen</a>
+    </div>
+    <div class="scarcity">Nur 6 Slots pro Monat verfügbar</div>
+    <div class="usps">
+      <span class="usp"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Natürliche Bilder</span>
+      <span class="usp"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Transparente Preise</span>
+      <span class="usp"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Persönliche Betreuung</span>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#angebot" aria-label="Nach unten scrollen">
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ANGEBOT -->
+<section id="angebot">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mein Angebot</div>
+      <h2>Shootings, die zu dir passen</h2>
+      <p>Mein Angebot umfasst diverse Shooting-Möglichkeiten. Es besteht auch die Möglichkeit, Studioaufnahmen zu fertigen – dafür steht mir ein kleines Studio oder ein Studio in einer Halle zur Verfügung. NEU! sind auch Shootings bei dir zuhause möglich. Alle Shootings sind als effiziente &amp; hochwertige Mini Sessions konzipiert.</p>
+    </div>
+
+    <div class="angebot-intro">
+      <div>
+        <h3>In jeder Mini Session enthalten</h3>
+        <ul class="incl">
+          <li>20–30 Minuten Shooting</li>
+          <li>3–4 bearbeitete Bilder pro Shooting inkl. (ausgenommen Irisbilder)</li>
+          <li>zusätzliche Bilder möglich</li>
+          <li>Ausdruck in 100×148 mm (4×6 in) möglich</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price-box">
+          <h4>Zusatzoptionen</h4>
+          <div class="price-row"><span>Digitalbilder · +1 Bild</span><span>25.– CHF*</span></div>
+          <div class="price-row"><span>Digitalbilder · +3 Bilder</span><span>60.– CHF*</span></div>
+          <div class="price-row"><span>Fotodruck 100×148 · 1 Print</span><span>5.– CHF</span></div>
+          <div class="price-row"><span>Fotodruck 100×148 · 3 Prints</span><span>12.– CHF</span></div>
+        </div>
+        <p class="note">*nach Absprache kann auch ein Paket für die gesamte Galerie erstellt werden.</p>
+      </div>
+    </div>
+
+    <div class="offers" id="offerGrid"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Einblicke in meine Arbeit</h2>
+      <p>Ein Auszug aus echten Shootings – Hunde, Iris, Paare, Familien &amp; Newborn.</p>
+    </div>
+    <div class="gallery reveal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="stimmen">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Kundenstimmen</div>
+      <h2>Was meine Kund:innen sagen</h2>
+      <p>Echte, natürliche Momente – festgehalten mit viel Herz und Auge fürs Detail.</p>
+    </div>
+    <div class="tgrid reveal">
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">„Ricardo hat unseren Hund perfekt eingefangen – so natürlich und geduldig. Die Bilder hängen jetzt gerahmt im Wohnzimmer."</p>
+        <div class="tperson"><div class="tavatar">SM</div><div><div class="tn">Sandra M.</div><div class="tr">Hundeshooting</div></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">„Das Newborn-Shooting war ein wunderschönes Erlebnis. Entspannt, professionell und die Ergebnisse haben uns zu Tränen gerührt."</p>
+        <div class="tperson"><div class="tavatar">LB</div><div><div class="tn">Lea &amp; Ben</div><div class="tr">Newborn Studio</div></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tstars">★★★★★</div>
+        <p class="tquote">„Die Irisbilder sind der absolute Hingucker. Top Beratung, faire Preise und ein Ergebnis, das man so nirgends bekommt."</p>
+        <div class="tperson"><div class="tavatar">MK</div><div><div class="tn">Marco K.</div><div class="tr">Iris-Shooting</div></div></div>
+      </div>
+    </div>
+    <p class="placeholder-note">Platzhalter-Stimmen – bitte durch echte Kundenzitate / Google-Rezensionen ersetzen.</p>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber">
+  <div class="wrap about">
+    <div class="about-photo">
+      <img src="https://static.wixstatic.com/media/ed9cac_15c8b61de35748cdaa0d5ca9b04f0989~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_85/ricardo.jpg" alt="Fotograf Ricardo Paci im Oberwallis">
+    </div>
+    <div>
+      <div class="eyebrow">Über mich</div>
+      <h2>Ich bin Ricardo Paci.</h2>
+      <p>Meine Leidenschaft gilt der Fotografie echter, unverfälschter Momente.</p>
+      <p>Ich spezialisiere mich auf Hundefotografie, Porträts und exklusive Irisbilder – mit Fokus auf Persönlichkeit, Charakter und Authentizität.</p>
+      <p>Entdecke meine aktuellen Angebote oder kontaktiere mich für individuelle Projekte.</p>
+      <div style="margin-top:24px" class="hero-cta">
+        <button class="btn" onclick="openBooking()">Nur 6 Slots pro Monat – jetzt Platz sichern</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Häufige Fragen</div>
+      <h2>Gut zu wissen</h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Wie lange dauert ein Shooting?<span class="ic">+</span></button>
+        <div class="faq-a"><div>Alle Shootings sind als Mini Sessions konzipiert und dauern in der Regel 20–30 Minuten.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Wie viele bearbeitete Bilder erhalte ich?<span class="ic">+</span></button>
+        <div class="faq-a"><div>Inklusive sind 3–4 bearbeitete Bilder pro Shooting (ausgenommen Irisbilder). Zusätzliche Digitalbilder und Prints sind gegen Aufpreis möglich.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Wo finden die Shootings statt?<span class="ic">+</span></button>
+        <div class="faq-a"><div>Im Oberwallis – in einem kleinen Studio, in einem Studio in einer Halle oder neu auch bei dir zuhause.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Was kostet ein Shooting?<span class="ic">+</span></button>
+        <div class="faq-a"><div>Hundeshootings und Iris ab 79.–, Paarshooting ab 99.–, Familie &amp; Babybauch ab 109.–, Newborn Studio ab 139.– CHF. Zusatzbilder und Fotodrucke optional.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Wie buche ich einen Termin?<span class="ic">+</span></button>
+        <div class="faq-a"><div>Ganz einfach über den Button „Termin buchen": Shooting, Datum und Uhrzeit wählen, Angaben eintragen – ich melde mich persönlich zur Bestätigung.</div></div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" onclick="toggleFaq(this)">Kann ich meinen Termin verschieben?<span class="ic">+</span></button>
+        <div class="faq-a"><div>(Platzhalter – bitte Stornierungs- / Umbuchungsbedingungen ergänzen.)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" id="kontakt">
+  <div class="wrap">
+    <div class="eyebrow">Unverbindlich anfragen</div>
+    <h2>Sichere dir deinen Termin</h2>
+    <p>Wähle dein Wunsch-Shooting, Datum und Uhrzeit – in unter einer Minute. Ich melde mich zur Bestätigung persönlich bei dir.</p>
+    <button class="btn" onclick="openBooking()">Termin buchen</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <img src="https://static.wixstatic.com/media/ed9cac_d55f954a9ad9424fa815ad3b4161bdce~mv2.png/v1/fill/w_200,h_133,al_c,q_85/logo.png" alt="RAW to INSANE" style="height:40px;filter:brightness(0) invert(1)">
+        </a>
+        <p>RAW to INSANE – Fotoshootings im Oberwallis. Hunde, Newborn, Iris &amp; mehr.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Menü</h5>
+          <a href="#angebot">Angebot</a>
+          <a href="#ueber">Über mich</a>
+          <a href="#" onclick="openBooking();return false">Termin buchen</a>
+        </div>
+        <div class="foot-col">
+          <h5>Rechtliches</h5>
+          <a href="https://www.rawtoinsane.ch/cookies">Cookies</a>
+          <a href="https://www.rawtoinsane.ch/datenschutz">Datenschutz</a>
+          <a href="https://www.rawtoinsane.ch/agbs">AGB's</a>
+          <a href="https://www.rawtoinsane.ch/impressum">Impressum</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2022 RAW to INSANE I Hundefotografie</span>
+      <div class="socials">
+        <a href="https://instagram.com/rawtoinsane?igshid=YmMyMTA2M2Y=" title="Instagram">IG</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOKING OVERLAY -->
+<div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this)closeBooking()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="row">
+        <h3 id="modalTitle">Termin buchen</h3>
+        <button class="modal-close" onclick="closeBooking()" aria-label="Schliessen">×</button>
+      </div>
+      <div class="steps" id="stepper">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <!-- STEP 1: Angebot -->
+      <div class="step active" data-step="1">
+        <h4>1. Shooting wählen</h4>
+        <p class="step-sub">Welches Shooting möchtest du buchen? Tippen genügt.</p>
+        <div class="opt-grid" id="optGrid"></div>
+      </div>
+
+      <!-- STEP 2: Datum -->
+      <div class="step" data-step="2">
+        <h4>2. Datum wählen</h4>
+        <p class="step-sub">Tippe einen freien Tag – es geht direkt weiter zur Uhrzeit.</p>
+        <div class="cal-head">
+          <button onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
+          <span class="mlabel" id="calLabel"></span>
+          <button onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend"><span><i></i>freie Termine</span><span style="opacity:.6">durchgestrichen = ausgebucht</span></div>
+      </div>
+
+      <!-- STEP 3: Uhrzeit -->
+      <div class="step" data-step="3">
+        <h4 id="slotsLabel">3. Uhrzeit wählen</h4>
+        <p class="step-sub">Verfügbare Zeiten an deinem Wunschtag.</p>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+
+      <!-- STEP 4: Angaben -->
+      <div class="step" data-step="4">
+        <h4>4. Deine Angaben</h4>
+        <p class="step-sub">Damit ich dich zur Bestätigung erreichen kann.</p>
+        <div class="field two">
+          <div><label>Vorname</label><input id="fVorname" type="text" placeholder="Vorname"></div>
+          <div><label>Nachname</label><input id="fNachname" type="text" placeholder="Nachname"></div>
+        </div>
+        <div class="field"><label>E-Mail-Adresse</label><input id="fEmail" type="email" placeholder="name@beispiel.ch"></div>
+        <div class="field"><label>Telefonnummer</label><input id="fTel" type="tel" placeholder="+41 79 ..."></div>
+        <div class="field"><label>Nachricht (optional)</label><textarea id="fMsg" rows="3" placeholder="Besondere Wünsche, Anzahl Personen/Tiere ..."></textarea></div>
+      </div>
+
+      <!-- STEP 5: Bestätigung -->
+      <div class="step" data-step="5">
+        <div class="success">
+          <div class="check">✓</div>
+          <h4>Anfrage gesendet!</h4>
+          <p>Vielen Dank – deine Terminanfrage ist bei mir eingegangen.</p>
+          <p>Ich melde mich persönlich bei dir zur Bestätigung.</p>
+          <div class="summary" style="text-align:left;margin-top:22px" id="finalSummary"></div>
+        </div>
+      </div>
+
+      <!-- FOOTER NAV -->
+      <div class="modal-foot" id="modalFoot">
+        <button class="btn btn-ghost" id="backBtn" onclick="prevStep()" style="visibility:hidden">Zurück</button>
+        <button class="btn" id="nextBtn" onclick="nextStep()">Weiter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY MOBILE CTA -->
+<div class="mobile-cta">
+  <button class="btn" onclick="openBooking()">Termin buchen · nur 6 Slots/Monat</button>
+</div>
+
+<div class="demo-badge">Interaktive Skizze · Demo ohne echtes Backend</div>
+
+<script>
+/* ---------- DATA ---------- */
+const OFFERS = [
+  {id:"hunde",   name:"Hundeshootings",  price:"ab 79.– CHF",  img:"ed9cac_742ed079f59644409f7b424fb749c216~mv2.jpg", crop:"crop/x_0,y_0,w_2362,h_2656/"},
+  {id:"iris",    name:"Iris",            price:"ab 79.– CHF",  img:"ed9cac_acb5504dc23b45dba8cbce484c32281a~mv2.jpg", crop:""},
+  {id:"paar",    name:"Paarshooting",    price:"ab 99.– CHF",  img:"ed9cac_4b1c13980c7644af868313c78727d3de~mv2.jpg", crop:""},
+  {id:"familie", name:"Familienportrait",price:"ab 109.– CHF", img:"ed9cac_6aee04e6ed6e4c19866ff1186a47067e~mv2.jpg", crop:""},
+  {id:"babybauch",name:"Babybauchshooting",price:"ab 109.– CHF",img:"ed9cac_6aee04e6ed6e4c19866ff1186a47067e~mv2.jpg", crop:""},
+  {id:"newborn", name:"Newborn Studio",  price:"ab 139.– CHF", img:"ed9cac_0a89328a255b4a729f36446a2d7ba6c8~mv2.jpg", crop:"crop/x_176,y_0,w_2814,h_3167/"}
+];
+function imgUrl(o,w,h){
+  return `https://static.wixstatic.com/media/${o.img}/v1/${o.crop}fill/w_${w},h_${h},al_c,q_85/${o.id}.jpg`;
+}
+
+/* ---------- RENDER OFFER GRID ---------- */
+const offerGrid = document.getElementById('offerGrid');
+OFFERS.forEach(o=>{
+  const el = document.createElement('div');
+  el.className='offer';
+  el.onclick=()=>openBooking(o.id);
+  el.innerHTML=`<img src="${imgUrl(o,700,875)}" alt="${o.name}">
+    <div class="offer-overlay">
+      <h3>${o.name}</h3>
+      <span class="from">${o.price}</span>
+      <span class="book-hint">Jetzt buchen</span>
+    </div>`;
+  offerGrid.appendChild(el);
+});
+
+/* ---------- BOOKING STATE ---------- */
+let step=1, sel={offer:null,date:null,time:null};
+const optGrid=document.getElementById('optGrid');
+OFFERS.forEach(o=>{
+  const el=document.createElement('div');
+  el.className='opt';el.dataset.id=o.id;
+  el.innerHTML=`<span class="t">${o.name}</span><span class="p">${o.price}</span>`;
+  el.onclick=()=>{
+    sel.offer=o;
+    document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel');
+    setTimeout(()=>showStep(2),200); // Auto-Weiter
+  };
+  optGrid.appendChild(el);
+});
+
+/* ---------- MODAL CONTROL ---------- */
+function openBooking(offerId){
+  step=1; sel={offer:null,date:null,time:null};
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+  let preselected=false;
+  if(offerId){
+    const o=OFFERS.find(x=>x.id===offerId);
+    if(o){sel.offer=o;const el=[...document.querySelectorAll('.opt')].find(x=>x.dataset.id===offerId);if(el)el.classList.add('sel');preselected=true;}
+  }
+  renderCalendar();
+  showStep(preselected ? 2 : 1); // von einer Angebots-Kachel direkt zum Datum
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeBooking(){
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBooking();});
+
+function showStep(n){
+  step=n;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.step===n));
+  document.querySelectorAll('.step-dot').forEach((d,i)=>d.classList.toggle('active',i<n));
+  const back=document.getElementById('backBtn'), next=document.getElementById('nextBtn'), foot=document.getElementById('modalFoot');
+  // Schritte 1-3 gehen automatisch weiter -> nur "Weiter"-Button auf Angaben-Schritt (4)
+  back.style.visibility = (n>1 && n<5) ? 'visible':'hidden';
+  if(n===4){ foot.classList.remove('hidden'); next.classList.remove('hidden'); next.textContent='Anfrage senden'; }
+  else if(n===5){ foot.classList.add('hidden'); }
+  else if(n===1){ foot.classList.add('hidden'); }        // nichts nötig, Auto-Weiter
+  else { foot.classList.remove('hidden'); next.classList.add('hidden'); } // nur Zurück
+  document.querySelector('.modal-body').scrollTop=0;
+  document.querySelector('.modal').scrollTop=0;
+}
+
+function nextStep(){
+  if(step===4){
+    if(!document.getElementById('fVorname').value || !document.getElementById('fEmail').value){alert('Bitte Vorname und E-Mail ausfüllen.');return;}
+    renderSummary(); showStep(5);
+  }
+}
+function prevStep(){
+  // von Uhrzeit (3) zurück zum Datum (2), von Angaben (4) zurück zur Uhrzeit (3) usw.
+  if(step>1) showStep(step-1);
+}
+
+/* ---------- CALENDAR ---------- */
+const DOW=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const SLOTS=['09:00','10:00','11:00','13:30','15:00','16:30'];
+let viewDate=new Date(2026,6,1); // Juli 2026
+const today=new Date(2026,6,3);
+
+// deterministische "freie" Tage: bestimmte Wochentage + Pseudo-Zufall
+function isFree(d){
+  const day=d.getDay(); // 0 So .. 6 Sa
+  if(day===0) return false;            // Sonntag zu
+  if(d<today) return false;            // Vergangenheit
+  const seed=(d.getDate()*7 + d.getMonth()*13)%10;
+  return seed>3;                       // ~60% frei
+}
+function slotsFor(d){
+  const seed=(d.getDate()+d.getMonth())%SLOTS.length;
+  return SLOTS.filter((_,i)=> (i+seed)%3!==0 ); // Teilmenge frei
+}
+
+function changeMonth(dir){
+  viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+dir,1);
+  renderCalendar();
+}
+function renderCalendar(){
+  const y=viewDate.getFullYear(), m=viewDate.getMonth();
+  document.getElementById('calLabel').textContent=`${MONTHS[m]} ${y}`;
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  DOW.forEach(d=>{const e=document.createElement('div');e.className='cal-dow';e.textContent=d;grid.appendChild(e);});
+  let first=new Date(y,m,1).getDay(); first=(first+6)%7; // Mo=0
+  const days=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+  for(let dnum=1;dnum<=days;dnum++){
+    const dt=new Date(y,m,dnum);
+    const e=document.createElement('div');
+    e.textContent=dnum;
+    if(isFree(dt)){
+      e.className='cal-day free';
+      if(sel.date && sel.date.getTime()===dt.getTime()) e.classList.add('sel');
+      e.onclick=()=>selectDate(dt,e);
+    }else{
+      e.className='cal-day off';
+    }
+    grid.appendChild(e);
+  }
+}
+function selectDate(dt,el){
+  sel.date=dt; sel.time=null;
+  document.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  renderSlots(dt);
+  setTimeout(()=>showStep(3),200); // Auto-Weiter zur Uhrzeit
+}
+function renderSlots(dt){
+  document.getElementById('slotsLabel').textContent=`3. Uhrzeit am ${dt.getDate()}. ${MONTHS[dt.getMonth()]}`;
+  const sg=document.getElementById('slotGrid'); sg.innerHTML='';
+  const avail=slotsFor(dt);
+  if(avail.length===0){sg.innerHTML='<div class="slot-empty">Keine freien Zeiten an diesem Tag. Bitte gehe zurück und wähle einen anderen Tag.</div>';return;}
+  avail.forEach(t=>{
+    const s=document.createElement('div');s.className='slot';s.textContent=t;
+    s.onclick=()=>{
+      sel.time=t;
+      document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));
+      s.classList.add('sel');
+      setTimeout(()=>showStep(4),200); // Auto-Weiter zu den Angaben
+    };
+    sg.appendChild(s);
+  });
+}
+
+/* ---------- SUMMARY ---------- */
+function renderSummary(){
+  const d=sel.date;
+  const dateStr=`${DOW[(d.getDay()+6)%7]}, ${d.getDate()}. ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  const name=`${document.getElementById('fVorname').value} ${document.getElementById('fNachname').value}`.trim();
+  document.getElementById('finalSummary').innerHTML=`
+    <div class="srow"><span>Shooting</span><span>${sel.offer.name} · ${sel.offer.price}</span></div>
+    <div class="srow"><span>Datum</span><span>${dateStr}</span></div>
+    <div class="srow"><span>Uhrzeit</span><span>${sel.time} Uhr</span></div>
+    <div class="srow"><span>Name</span><span>${name||'–'}</span></div>
+    <div class="srow"><span>E-Mail</span><span>${document.getElementById('fEmail').value||'–'}</span></div>`;
+}
+
+/* ---------- HEADER SCROLL ---------- */
+window.addEventListener('scroll',()=>{
+  document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* ---------- PORTFOLIO GALLERY (echte Bilder) ---------- */
+const GALLERY=[
+  {img:"ed9cac_742ed079f59644409f7b424fb749c216~mv2.jpg",crop:"crop/x_0,y_0,w_2362,h_2656/",label:"Hundeshooting",tall:true},
+  {img:"ed9cac_acb5504dc23b45dba8cbce484c32281a~mv2.jpg",crop:"",label:"Iris"},
+  {img:"ed9cac_4b1c13980c7644af868313c78727d3de~mv2.jpg",crop:"",label:"Paarshooting"},
+  {img:"ed9cac_0a89328a255b4a729f36446a2d7ba6c8~mv2.jpg",crop:"crop/x_176,y_0,w_2814,h_3167/",label:"Newborn Studio",tall:true},
+  {img:"ed9cac_6aee04e6ed6e4c19866ff1186a47067e~mv2.jpg",crop:"",label:"Familienportrait"},
+  {img:"ed9cac_36ffb158bf1f42069134c5a1b54573bb~mv2.jpg",crop:"",label:"Hundefotografie"}
+];
+const gg=document.getElementById('galleryGrid');
+GALLERY.forEach(g=>{
+  const el=document.createElement('div');
+  el.className='gitem'+(g.tall?' tall':'');
+  el.dataset.label=g.label;
+  const h=g.tall?760:380;
+  el.innerHTML=`<img src="https://static.wixstatic.com/media/${g.img}/v1/${g.crop}fill/w_600,h_${h},al_c,q_85/${g.label}.jpg" alt="${g.label} – RAW to INSANE">`;
+  gg.appendChild(el);
+});
+
+/* ---------- FAQ ---------- */
+function toggleFaq(btn){
+  btn.parentElement.classList.toggle('open');
+}
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
